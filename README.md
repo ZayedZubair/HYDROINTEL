@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🌧️ HYDROINTEL
+### Environmental Intelligence Platform
 
-# Run and deploy your AI Studio app
+**Predict Smarter. Prepare Better.**
 
-This contains everything you need to run your app locally.
+HYDROINTEL is an AI-powered environmental platform that combines weather forecasting, flood-risk estimation, geographical insights, and intelligent preparedness assistance in one application.
 
-View your app in AI Studio: https://ai.studio/apps/fa0d5871-0432-4c08-ad94-8dc4542e277b
+## ✨ Key Features
 
-## Run Locally
+- **Flood-Risk Prediction:** Estimate potential flood-risk levels using environmental and location-based inputs.
+- **Weather Forecasting:** Explore weather conditions and forecasts.
+- **Interactive Maps:** Visualize geographical and location-based information.
+- **AI Preparedness Assistant:** Get AI-generated environmental guidance using Google Gemini.
+- **Data Visualization:** Explore environmental insights through interactive charts.
+- **PDF Reports:** Generate downloadable reports.
 
-**Prerequisites:**  Node.js
+## 🛠️ Technology Stack
 
+- React.js
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Google Gemini API
+- Open-Meteo API
+- Vercel
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🎯 Project Objectives
+
+- Apply Artificial Intelligence to environmental challenges.
+- Improve environmental awareness and preparedness.
+- Explore location-based flood-risk estimation.
+- Integrate Generative AI for intelligent assistance.
+- Present environmental information through meaningful visualizations.
+
+## ⚠️ Disclaimer
+
+HYDROINTEL is an academic and educational project. Its predictions and AI-generated recommendations are intended for informational purposes and should not replace official weather alerts or emergency guidance.
+
+---
+
+**HYDROINTEL | Environmental Intelligence for a Safer Tomorrow. 🌍**

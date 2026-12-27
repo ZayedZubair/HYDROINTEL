@@ -59,13 +59,10 @@ export const api = {
     return handleResponse<{
       status: string;
       geminiConfigured: boolean;
-<<<<<<< HEAD
-=======
       persistenceMode?: 'supabase' | 'demo_local';
       persistenceLabel?: string;
       isPersistent?: boolean;
       runtime?: string;
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
       mlEngine: {
         engineType: string;
         trainingSampleCount: number;
@@ -80,16 +77,12 @@ export const api = {
       headers: buildHeaders(),
       credentials: 'include',
     });
-<<<<<<< HEAD
-    return handleResponse<{ user: UserProfile | null; demoMode: boolean }>(res);
-=======
     return handleResponse<{
       user: UserProfile | null;
       demoMode: boolean;
       persistenceMode?: 'supabase' | 'demo_local';
       persistenceLabel?: string;
     }>(res);
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
   },
 
   async register(payload: {
@@ -105,16 +98,12 @@ export const api = {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
-<<<<<<< HEAD
-    const data = await handleResponse<{ user: UserProfile; token: string; demoMode: boolean }>(res);
-=======
     const data = await handleResponse<{
       user: UserProfile;
       token: string;
       demoMode: boolean;
       persistenceMode?: 'supabase' | 'demo_local';
     }>(res);
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
     setAuthToken(data.token);
     return data;
   },
@@ -126,16 +115,12 @@ export const api = {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
-<<<<<<< HEAD
-    const data = await handleResponse<{ user: UserProfile; token: string; demoMode: boolean }>(res);
-=======
     const data = await handleResponse<{
       user: UserProfile;
       token: string;
       demoMode: boolean;
       persistenceMode?: 'supabase' | 'demo_local';
     }>(res);
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
     setAuthToken(data.token);
     return data;
   },

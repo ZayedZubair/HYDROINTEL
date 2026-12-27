@@ -4,11 +4,7 @@
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "module": "ESNext",
-<<<<<<< HEAD
-    "types": ["vite/client"],
-=======
     "types": ["vite/client", "node"],
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
     "lib": [
       "ES2022",
       "DOM",

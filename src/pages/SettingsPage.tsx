@@ -7,10 +7,7 @@ import type { AppRoute, ModelType, UserProfile } from '../types';
 interface SettingsPageProps {
   user: UserProfile | null;
   theme: 'dark' | 'light';
-<<<<<<< HEAD
-=======
   persistenceMode?: 'supabase' | 'demo_local' | null;
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
   onToggleTheme: () => void;
   onUserUpdated: (user: UserProfile) => void;
   onLogout: () => void;
@@ -34,11 +31,7 @@ Key Capabilities:
 • Environmental AI Assistant: Server-side Google Gemini integration explaining risk factors and before/during/after preparedness steps
 • Downloadable PDF Reports: Export formatted assessments complete with factor breakdowns and official agency references
 
-<<<<<<< HEAD
-Tech Stack: React, TypeScript, Vite, Tailwind CSS, Express, Node.js, Recharts, Leaflet, PapaParse, jsPDF, and Google Gemini API.
-=======
 Tech Stack: React, TypeScript, Vite, Tailwind CSS, Vercel Serverless Functions, Express, Node.js, Supabase PostgreSQL, Recharts, Leaflet, PapaParse, jsPDF, Open-Meteo, and Google Gemini API.
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
 
 Note: HYDROINTEL uses transparent demonstration baselines for risk classification — always follow official warnings from NDMA, PDMA KP, PMD, and Rescue 1122.
 
@@ -60,10 +53,7 @@ Direct users to relevant official authorities (NDMA, PDMA KP, PMD, Rescue 1122).
 export const SettingsPage: React.FC<SettingsPageProps> = ({
   user,
   theme,
-<<<<<<< HEAD
-=======
   persistenceMode,
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
   onToggleTheme,
   onUserUpdated,
   onLogout,
@@ -143,13 +133,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <h2 className="font-display text-base font-bold mb-1">User Profile</h2>
             <p className="text-xs text-slate-500 dark:text-[#94A3B8] mb-5">
               {user
-<<<<<<< HEAD
-                ? 'Manage your registered Demo Mode profile and default workspace choices.'
-=======
                 ? persistenceMode === 'supabase'
                   ? 'Manage your registered account profile stored in Supabase PostgreSQL.'
                   : 'Manage your Demo Mode profile (temporary local server storage — connect Supabase for cloud persistence).'
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
                 : 'You are currently exploring in Guest Mode. Sign in to save prediction and report history.'}
             </p>
 
@@ -293,15 +279,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               <ul className="text-xs text-slate-600 dark:text-[#94A3B8] space-y-1.5 list-disc pl-4 leading-relaxed">
                 <li>Prediction models run in-process on a synthetic 480-sample reference dataset (demonstration only).</li>
                 <li>Map baseline markers and included sample CSV rows represent illustrative patterns, not live sensor feeds.</li>
-<<<<<<< HEAD
-                <li>Authentication runs in Demo Mode with salted server-side <span className="font-mono">scrypt</span> hashing.</li>
-=======
                 <li>
                   {persistenceMode === 'supabase'
                     ? 'Account records, sessions, predictions, and reports are persisted in Supabase PostgreSQL with salted scrypt password hashing and Row Level Security enabled.'
                     : 'Authentication currently runs in Demo Mode with salted server-side scrypt hashing and temporary local storage. Configure Supabase PostgreSQL variables for permanent cloud storage.'}
                 </li>
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
                 <li>Always verify official alerts with NDMA Pakistan, PDMA KP, PMD, and Rescue 1122.</li>
               </ul>
               <p className="pt-2.5 border-t border-slate-100 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400">

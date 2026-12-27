@@ -245,14 +245,10 @@ export function createResetCode(emailRaw: string): { code: string } | null {
   const user = store.users.find((u) => u.email === email);
   if (!user) return null;
   const code = String(crypto.randomInt(100000, 999999));
-<<<<<<< HEAD
-  store.resetCodes[email] = { code, expiresAt: Date.now() + 15 * 60 * 1000 };
-=======
   store.resetCodes[email] = {
     code: hashToken(code),
     expiresAt: Date.now() + 15 * 60 * 1000,
   };
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
   saveStore(store);
   return { code };
 }
@@ -265,9 +261,6 @@ export function resetPasswordWithCode(
   const store = loadStore();
   const email = emailRaw.trim().toLowerCase();
   const entry = store.resetCodes[email];
-<<<<<<< HEAD
-  if (!entry || entry.expiresAt < Date.now() || entry.code !== code.trim()) {
-=======
   if (!entry || entry.expiresAt < Date.now()) {
     return { error: 'Invalid or expired reset verification code.' };
   }
@@ -277,7 +270,6 @@ export function resetPasswordWithCode(
     submittedHash.length !== storedHash.length ||
     !crypto.timingSafeEqual(submittedHash, storedHash)
   ) {
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
     return { error: 'Invalid or expired reset verification code.' };
   }
   const user = store.users.find((u) => u.email === email);

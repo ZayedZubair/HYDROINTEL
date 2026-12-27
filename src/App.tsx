@@ -99,10 +99,7 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
   const [user, setUser] = useState<UserProfile | null>(null);
   const [geminiConfigured, setGeminiConfigured] = useState<boolean | null>(null);
-<<<<<<< HEAD
-=======
   const [persistenceMode, setPersistenceMode] = useState<'supabase' | 'demo_local' | null>(null);
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
 
   const [predictions, setPredictions] = useState<PredictionResult[]>([]);
   const [latestPrediction, setLatestPrediction] = useState<PredictionResult | null>(null);
@@ -170,14 +167,10 @@ export default function App() {
   useEffect(() => {
     api
       .health()
-<<<<<<< HEAD
-      .then((h) => setGeminiConfigured(h.geminiConfigured))
-=======
       .then((h) => {
         setGeminiConfigured(h.geminiConfigured);
         if (h.persistenceMode) setPersistenceMode(h.persistenceMode);
       })
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
       .catch(() => setGeminiConfigured(null));
 
     api
@@ -393,10 +386,7 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen bg-[#080D18]" />}>
         <AuthPage
           mode={route}
-<<<<<<< HEAD
-=======
           persistenceMode={persistenceMode}
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
           onNavigate={navigate}
           onAuthSuccess={handleAuthSuccess}
           onContinueGuest={() => navigate('overview')}
@@ -514,10 +504,7 @@ export default function App() {
           <SettingsPage
             user={user}
             theme={theme}
-<<<<<<< HEAD
-=======
             persistenceMode={persistenceMode}
->>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
             onToggleTheme={toggleTheme}
             onUserUpdated={(updated) => setUser(updated)}
             onLogout={handleLogout}

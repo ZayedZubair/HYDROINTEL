@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --hi-bg: #F4F7FB;
+    --hi-surface: #FFFFFF;
+    --hi-surface-subtle: #ECF1F7;
+    --hi-border: rgba(15, 23, 42, 0.1);
+    --hi-text: #0F172A;
+    --hi-muted: #475569;
+    --hi-primary: #0284C7;
+    --hi-accent: #0891B2;
+    --hi-secondary: #0D9488;
+  }
+
+  .dark {
+    --hi-bg: #07101D;
+    --hi-surface: #111D30;
+    --hi-surface-subtle: #0B1525;
+    --hi-border: rgba(148, 163, 184, 0.14);
+    --hi-text: #F1F5F9;
+    --hi-muted: #94A3B8;
+    --hi-primary: #28A7E8;
+    --hi-accent: #22D3EE;
+    --hi-secondary: #16C79A;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--hi-bg);
+    color: var(--hi-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--hi-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollbar styling for horizontal strips */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark theme tile polish for Leaflet OpenStreetMap */
+.dark .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(190deg) brightness(86%) contrast(94%) saturate(75%);
+}
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  z-index: 1;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #111D30 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fw-reveal,
+  .fw-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Compositor-only scroll reveal transitions */
+.fw-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fw-reveal.fw-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.fw-reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fw-reveal-scale.fw-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Print helpers for report preview */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

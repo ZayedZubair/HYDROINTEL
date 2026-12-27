@@ -1,0 +1,6 @@
+{
+  "name": "HYDROINTEL",
+  "description": "Environmental Intelligence Platform for flood risk prediction, weather forecasting, environmental data analysis, and emergency preparedness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

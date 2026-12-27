@@ -8,6 +8,10 @@ import type { AppRoute, UserProfile } from '../types';
 
 interface AuthPageProps {
   mode: 'login' | 'register' | 'forgot-password';
+<<<<<<< HEAD
+=======
+  persistenceMode?: 'supabase' | 'demo_local' | null;
+>>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
   onNavigate: (route: AppRoute) => void;
   onAuthSuccess: (user: UserProfile) => void;
   onContinueGuest: () => void;
@@ -15,6 +19,10 @@ interface AuthPageProps {
 
 export const AuthPage: React.FC<AuthPageProps> = ({
   mode,
+<<<<<<< HEAD
+=======
+  persistenceMode,
+>>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
   onNavigate,
   onAuthSuccess,
   onContinueGuest,
@@ -154,12 +162,27 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">{title}</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-[#94A3B8]">{subtitle}</p>
 
+<<<<<<< HEAD
           {/* Transparent Demo Authentication Notice */}
           <div className="mt-5 rounded-lg p-3.5 bg-[#1677C8]/8 dark:bg-[#28A7E8]/10 border border-[#1677C8]/20 dark:border-[#28A7E8]/25 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
             <ShieldAlert className="w-4 h-4 text-[#1677C8] dark:text-[#28A7E8] shrink-0 mt-0.5" />
             <span>
               <strong>Demo Mode Authentication:</strong> Accounts are stored locally on the application server with salted <span className="font-mono">scrypt</span> password hashes (never plain text). This is a demo-mode authentication service, not production SSO.
             </span>
+=======
+          {/* Transparent Authentication Storage Notice */}
+          <div className="mt-5 rounded-lg p-3.5 bg-[#1677C8]/8 dark:bg-[#28A7E8]/10 border border-[#1677C8]/20 dark:border-[#28A7E8]/25 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+            <ShieldAlert className="w-4 h-4 text-[#1677C8] dark:text-[#28A7E8] shrink-0 mt-0.5" />
+            {persistenceMode === 'supabase' ? (
+              <span>
+                <strong>Persistent Cloud Storage Active:</strong> Accounts, sessions, predictions, and reports are stored securely in Supabase PostgreSQL with salted <span className="font-mono">scrypt</span> password hashes (never plain text).
+              </span>
+            ) : (
+              <span>
+                <strong>Demo Mode Authentication:</strong> Accounts use salted <span className="font-mono">scrypt</span> password hashes (never plain text) in temporary local server storage. Configure Supabase PostgreSQL environment variables for permanent cloud storage.
+              </span>
+            )}
+>>>>>>> 2502210 (Initial HYDROINTEL Vercel deployment)
           </div>
 
           {error && (
